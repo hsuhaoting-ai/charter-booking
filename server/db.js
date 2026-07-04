@@ -57,7 +57,7 @@ function seedIfEmpty() {
     db.get('users').push({
       id: nanoid(10),
       name: '管理員',
-      email: 'admin@example.com',
+      email: 'hsuhaoting@gmail.com',
       phone: '0900000000',
       passwordHash: bcrypt.hashSync('admin123', 10),
       role: 'admin',
