@@ -36,10 +36,10 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
   const box = document.getElementById('alertBox');
   box.innerHTML = '';
   try {
-    const data = await api('/auth/login', { method: 'POST', body: {
-      email: document.getElementById('email').value.trim(),
-      password: document.getElementById('password').value,
-    }});
+    const data = await loginRequest(
+      document.getElementById('email').value.trim(),
+      document.getElementById('password').value
+    );
     setToken(data.token);
     setUser(data.user);
     if (data.user.role === 'admin') window.location.href = '/admin.html';

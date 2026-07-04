@@ -90,6 +90,16 @@ function renderFooter() {
     </div>`;
 }
 
+async function loginRequest(email, password) {
+  const data = await api('/auth/login', { method: 'POST', body: { email, password } });
+  if (data.requireOtp) {
+    const code = prompt(`${t('enter_otp_prompt')} (${data.maskedEmail})`);
+    if (!code) throw new Error(t('otp_required'));
+    return api('/auth/verify-otp', { method: 'POST', body: { otpId: data.otpId, code } });
+  }
+  return data;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderNav();
   renderFooter();

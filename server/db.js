@@ -21,6 +21,7 @@ db.defaults({
   promoCodes: [],
   orders: [],
   reviews: [],
+  otps: [],
 }).write();
 
 function seedIfEmpty() {
@@ -61,6 +62,8 @@ function seedIfEmpty() {
       passwordHash: bcrypt.hashSync('admin123', 10),
       role: 'admin',
       referralCode: null,
+      emailVerified: true,
+      verifyToken: null,
       createdAt: new Date().toISOString(),
     }).write();
   }
@@ -74,6 +77,8 @@ function seedIfEmpty() {
       passwordHash: bcrypt.hashSync('driver123', 10),
       role: 'driver',
       referralCode: null,
+      emailVerified: true,
+      verifyToken: null,
       createdAt: new Date().toISOString(),
     };
     db.get('users').push(driverUser).write();

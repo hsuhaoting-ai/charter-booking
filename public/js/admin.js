@@ -284,6 +284,40 @@ async function renderReviewsTab() {
     </div>`).join('');
 }
 
+function renderAccountTab() {
+  const panel = document.getElementById('tab-account');
+  panel.innerHTML = `
+    <div class="card" style="max-width:420px;">
+      <h3>變更登入密碼</h3>
+      <div id="pwAlert"></div>
+      <label>目前密碼</label>
+      <input type="password" id="currentPw">
+      <label>新密碼（至少 8 碼，建議英數混合）</label>
+      <input type="password" id="newPw">
+      <label>再次輸入新密碼</label>
+      <input type="password" id="newPw2">
+      <button class="btn mt-20" id="changePwBtn">更新密碼</button>
+    </div>`;
+
+  document.getElementById('changePwBtn').addEventListener('click', async () => {
+    const box = document.getElementById('pwAlert');
+    box.innerHTML = '';
+    const currentPassword = document.getElementById('currentPw').value;
+    const newPassword = document.getElementById('newPw').value;
+    const newPassword2 = document.getElementById('newPw2').value;
+    if (newPassword !== newPassword2) { box.innerHTML = '<div class="alert error">兩次輸入的新密碼不一致</div>'; return; }
+    try {
+      await api('/auth/change-password', { method: 'POST', auth: true, body: { currentPassword, newPassword } });
+      box.innerHTML = '<div class="alert success">密碼已更新，下次登入請使用新密碼。</div>';
+      document.getElementById('currentPw').value = '';
+      document.getElementById('newPw').value = '';
+      document.getElementById('newPw2').value = '';
+    } catch (e) {
+      box.innerHTML = `<div class="alert error">${e.message}</div>`;
+    }
+  });
+}
+
 function setupTabs() {
   document.querySelectorAll('.tabs .tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -301,10 +335,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const alertBox = document.getElementById('loginAlert');
     alertBox.innerHTML = '';
     try {
-      const data = await api('/auth/login', { method: 'POST', body: {
-        email: document.getElementById('adminEmail').value.trim(),
-        password: document.getElementById('adminPassword').value,
-      }});
+      const data = await loginRequest(
+        document.getElementById('adminEmail').value.trim(),
+        document.getElementById('adminPassword').value
+      );
       if (data.user.role !== 'admin') { alertBox.innerHTML = '<div class="alert error">此帳號無管理權限</div>'; return; }
       setToken(data.token);
       setUser(data.user);
@@ -326,4 +360,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderPromoTab();
   renderPricingTab();
   renderReviewsTab();
+  renderAccountTab();
 });

@@ -204,3 +204,9 @@ footer.site-footer a { color: #fff; }
 .text-center { text-align: center; }
 .mt-20 { margin-top: 20px; }
 .flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+/* Icon graphics for attractions / food / itinerary */
+.card-icon-wrap { width: 64px; height: 64px; margin-bottom: 12px; }
+.card-icon-wrap svg { width: 100%; height: 100%; display: block; }
+.itinerary-icon { width: 44px; height: 44px; flex-shrink: 0; }
+.itinerary-icon svg { width: 100%; height: 100%; display: block; }

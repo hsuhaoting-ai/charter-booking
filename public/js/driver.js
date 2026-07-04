@@ -92,16 +92,48 @@ async function loadReviews() {
     </div>`).join('');
 }
 
+function renderAccountSection() {
+  const wrap = document.getElementById('accountWrap');
+  if (!wrap) return;
+  wrap.innerHTML = `
+    <div class="card">
+      <h3>變更登入密碼</h3>
+      <div id="pwAlert"></div>
+      <label>目前密碼</label>
+      <input type="password" id="currentPw">
+      <label>新密碼（至少 8 碼）</label>
+      <input type="password" id="newPw">
+      <label>再次輸入新密碼</label>
+      <input type="password" id="newPw2">
+      <button class="btn mt-20" id="changePwBtn">更新密碼</button>
+    </div>`;
+
+  document.getElementById('changePwBtn').addEventListener('click', async () => {
+    const box = document.getElementById('pwAlert');
+    box.innerHTML = '';
+    const currentPassword = document.getElementById('currentPw').value;
+    const newPassword = document.getElementById('newPw').value;
+    const newPassword2 = document.getElementById('newPw2').value;
+    if (newPassword !== newPassword2) { box.innerHTML = '<div class="alert error">兩次輸入的新密碼不一致</div>'; return; }
+    try {
+      await api('/auth/change-password', { method: 'POST', auth: true, body: { currentPassword, newPassword } });
+      box.innerHTML = '<div class="alert success">密碼已更新，下次登入請使用新密碼。</div>';
+    } catch (e) {
+      box.innerHTML = `<div class="alert error">${e.message}</div>`;
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   const ok = await checkDriverAuth();
   document.getElementById('driverLoginBtn').addEventListener('click', async () => {
     const box = document.getElementById('loginAlert');
     box.innerHTML = '';
     try {
-      const data = await api('/auth/login', { method: 'POST', body: {
-        email: document.getElementById('driverEmail').value.trim(),
-        password: document.getElementById('driverPassword').value,
-      }});
+      const data = await loginRequest(
+        document.getElementById('driverEmail').value.trim(),
+        document.getElementById('driverPassword').value
+      );
       if (data.user.role !== 'driver') { box.innerHTML = '<div class="alert error">此帳號非司機帳號</div>'; return; }
       setToken(data.token);
       setUser(data.user);
@@ -115,5 +147,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadProfile();
   await loadOrders();
   await loadReviews();
+  renderAccountSection();
   setInterval(loadOrders, 15000);
 });

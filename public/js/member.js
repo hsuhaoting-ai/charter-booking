@@ -92,10 +92,25 @@ function wireReviewForm(orderId) {
   });
 }
 
+async function checkVerification() {
+  try {
+    const data = await api('/auth/me', { auth: true });
+    const box = document.getElementById('verifyNotice');
+    if (data.user && !data.user.emailVerified) {
+      box.innerHTML = `<div class="alert info">${t('email_unverified_notice')} <button class="btn outline" id="resendBtn" style="padding:4px 10px; font-size:12px; margin-left:8px;">${t('resend_verification')}</button></div>`;
+      document.getElementById('resendBtn').addEventListener('click', async () => {
+        await api('/auth/resend-verification', { method: 'POST', auth: true });
+        box.innerHTML = `<div class="alert success">${t('verification_resent')}</div>`;
+      });
+    }
+  } catch (e) { /* ignore */ }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   if (!getToken()) {
     window.location.href = '/login.html';
     return;
   }
   loadOrders();
+  checkVerification();
 });

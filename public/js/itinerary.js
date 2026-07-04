@@ -48,8 +48,9 @@ function renderItinerary(region, days, activeTags) {
       ${blocks.length === 0 ? `<p class="muted">${t('no_orders')}</p>` : blocks.map((b) => `
         <div style="display:flex; gap:14px; padding:10px 0; border-bottom:1px solid var(--border);">
           <div style="width:64px; font-weight:700; color:var(--primary-dark);">${b.time}</div>
+          <div class="itinerary-icon">${ICONS[b.item.icon] || ''}</div>
           <div>
-            <strong>${b.type === 'food' ? '🍜 ' : '📍 '}${name(b.item)}</strong>
+            <strong>${name(b.item)}</strong>
             <p class="muted" style="margin:4px 0 0; font-size:14px;">${desc(b.item)}</p>
           </div>
         </div>`).join('')}

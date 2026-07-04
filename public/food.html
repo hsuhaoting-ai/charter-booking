@@ -34,6 +34,7 @@
 <footer class="site-footer"><div id="site-footer"></div></footer>
 <script src="/js/i18n.js"></script>
 <script src="/js/api.js"></script>
+<script src="/js/icons.js"></script>
 <script src="/js/content-data.js"></script>
 <script>
 function renderFoods(cat) {
@@ -41,8 +42,10 @@ function renderFoods(cat) {
   const list = cat === 'all' ? FOODS : FOODS.filter(f => f.category === cat);
   grid.innerHTML = list.map(f => `
     <div class="card service-card">
+      <div class="card-icon-wrap">${ICONS[f.icon] || ''}</div>
       <h3>${CURRENT_LANG === 'zh-Hant' ? f.name_zh : f.name_en}</h3>
       <p>${CURRENT_LANG === 'zh-Hant' ? f.desc_zh : f.desc_en}</p>
+      ${f.famousSpot_zh ? `<p class="muted" style="font-size:13px;">${CURRENT_LANG === 'zh-Hant' ? f.famousSpot_zh : f.famousSpot_en}</p>` : ''}
       <a href="/search.html?service=hourly&pickup=${encodeURIComponent(f.city)}&hours=4">${t('book_charter_here')}</a>
     </div>`).join('');
 }

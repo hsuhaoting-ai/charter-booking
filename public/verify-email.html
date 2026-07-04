@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email 驗證｜逸程 EasyGo</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#16233d">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/icons/icon-192.png">
+</head>
+<body>
+<header class="site-header"><div id="site-nav"></div></header>
+<section style="padding-top:48px;">
+  <div class="container" style="max-width:480px;">
+    <div class="card text-center">
+      <h1 style="font-size:22px; color:var(--primary-dark);" data-i18n="verify_email_title">Email 驗證</h1>
+      <div id="resultBox" class="mt-20"></div>
+      <a href="/" class="btn mt-20">首頁</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer"><div id="site-footer"></div></footer>
+<script src="/js/i18n.js"></script>
+<script src="/js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('token');
+  const box = document.getElementById('resultBox');
+  if (!token) {
+    box.innerHTML = `<div class="alert error">${t('verify_email_fail')}</div>`;
+    return;
+  }
+  try {
+    await api(`/auth/verify-email?token=${encodeURIComponent(token)}`);
+    box.innerHTML = `<div class="alert success">✅ ${t('verify_email_success')}</div>`;
+  } catch (e) {
+    box.innerHTML = `<div class="alert error">${e.message || t('verify_email_fail')}</div>`;
+  }
+});
+</script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

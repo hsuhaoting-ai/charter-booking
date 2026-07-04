@@ -35,6 +35,7 @@
 <footer class="site-footer"><div id="site-footer"></div></footer>
 <script src="/js/i18n.js"></script>
 <script src="/js/api.js"></script>
+<script src="/js/icons.js"></script>
 <script src="/js/content-data.js"></script>
 <script>
 function renderAttractions(region) {
@@ -42,6 +43,7 @@ function renderAttractions(region) {
   const list = region === 'all' ? ATTRACTIONS : ATTRACTIONS.filter(a => a.region === region);
   grid.innerHTML = list.map(a => `
     <div class="card service-card">
+      <div class="card-icon-wrap">${ICONS[a.icon] || ''}</div>
       <h3>${CURRENT_LANG === 'zh-Hant' ? a.name_zh : a.name_en}</h3>
       <p>${CURRENT_LANG === 'zh-Hant' ? a.desc_zh : a.desc_en}</p>
       <a href="/search.html?service=hourly&pickup=${encodeURIComponent(a.city)}">${t('book_charter_here')}</a>
