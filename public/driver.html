@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>司機後台｜逸程 EasyGo</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#16233d">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/icons/icon-192.png">
+</head>
+<body>
+<header class="site-header"><div id="site-nav"></div></header>
+
+<section style="padding-top:36px;">
+  <div class="container">
+
+    <div id="driverLoginBox" style="max-width:420px; margin:0 auto; display:none;">
+      <div class="card">
+        <h1 class="text-center" style="font-size:22px; color:var(--primary-dark);" data-i18n="driver_login_title">司機登入</h1>
+        <div id="loginAlert"></div>
+        <label data-i18n="label_email">Email</label>
+        <input type="email" id="driverEmail" value="driver1@example.com">
+        <label data-i18n="label_password">密碼</label>
+        <input type="password" id="driverPassword" value="driver123">
+        <button class="btn full mt-20" id="driverLoginBtn" data-i18n="btn_login">登入</button>
+      </div>
+    </div>
+
+    <div id="driverDashboard" style="display:none;">
+      <h1 style="color:var(--primary-dark);" data-i18n="driver_portal_title">司機後台</h1>
+      <div id="driverProfileBox" class="card mt-20"></div>
+      <div id="ordersWrap" class="mt-20"></div>
+      <div id="reviewsWrap"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><div id="site-footer"></div></footer>
+<script src="/js/i18n.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/driver.js"></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

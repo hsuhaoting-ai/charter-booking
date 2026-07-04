@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>司機招募｜逸程 EasyGo</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#16233d">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/icons/icon-192.png">
+</head>
+<body>
+<header class="site-header"><div id="site-nav"></div></header>
+
+<section style="padding-top:36px;">
+  <div class="container" style="max-width:640px;">
+    <h1 class="text-center" style="color:var(--primary-dark);" data-i18n="recruiting_title">司機招募</h1>
+    <p class="text-center muted" data-i18n="recruiting_sub">加入 逸程 EasyGo 司機團隊，彈性排班、穩定收入</p>
+
+    <div id="formCard" class="card">
+      <div id="alertBox"></div>
+      <label data-i18n="label_name">姓名</label>
+      <input type="text" id="name">
+      <div class="form-row">
+        <div><label data-i18n="label_phone">手機號碼</label><input type="tel" id="phone"></div>
+        <div><label data-i18n="label_email">Email</label><input type="email" id="email"></div>
+      </div>
+      <label data-i18n="label_city">主要服務地區</label>
+      <input type="text" id="city" placeholder="例如：台北市">
+      <div class="form-row">
+        <div>
+          <label data-i18n="label_cartype">選擇車型</label>
+          <select id="carType"></select>
+        </div>
+        <div><label data-i18n="label_carmodel">車款</label><input type="text" id="carModel"></div>
+      </div>
+      <div class="form-row">
+        <div><label data-i18n="label_plate">車牌號碼</label><input type="text" id="plateNumber"></div>
+        <div><label data-i18n="label_license">駕照字號</label><input type="text" id="licenseNumber"></div>
+      </div>
+      <label data-i18n="label_experience">駕駛年資（年）</label>
+      <input type="number" id="experienceYears" min="0">
+      <label data-i18n="label_selfintro">自我介紹（選填）</label>
+      <textarea id="note" rows="3"></textarea>
+      <button class="btn full mt-20" id="submitBtn" data-i18n="submit_application">送出申請</button>
+    </div>
+
+    <div id="successBox" class="card text-center" style="display:none;">
+      <div style="font-size:40px;">✅</div>
+      <p data-i18n="application_success">申請已送出！我們將盡快與您聯繫。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><div id="site-footer"></div></footer>
+<script src="/js/i18n.js"></script>
+<script src="/js/api.js"></script>
+<script>
+async function loadCarTypeOptions() {
+  const data = await api('/car-types');
+  document.getElementById('carType').innerHTML = data.carTypes.map(c => `<option value="${c.id}">${carTypeLabel(c.id)}</option>`).join('');
+}
+
+function showAlert(msg, type = 'error') {
+  document.getElementById('alertBox').innerHTML = msg ? `<div class="alert ${type}">${msg}</div>` : '';
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadCarTypeOptions();
+  document.getElementById('submitBtn').addEventListener('click', async () => {
+    showAlert('');
+    const payload = {
+      name: document.getElementById('name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      city: document.getElementById('city').value.trim(),
+      carType: document.getElementById('carType').value,
+      carModel: document.getElementById('carModel').value.trim(),
+      plateNumber: document.getElementById('plateNumber').value.trim(),
+      licenseNumber: document.getElementById('licenseNumber').value.trim(),
+      experienceYears: document.getElementById('experienceYears').value ? Number(document.getElementById('experienceYears').value) : null,
+      note: document.getElementById('note').value.trim(),
+    };
+    if (!payload.name || !payload.phone || !payload.email || !payload.city) {
+      return showAlert(t('recruiting_title'));
+    }
+    try {
+      await api('/driver-applications', { method: 'POST', body: payload });
+      document.getElementById('formCard').style.display = 'none';
+      document.getElementById('successBox').style.display = 'block';
+    } catch (e) {
+      showAlert(e.message);
+    }
+  });
+});
+</script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

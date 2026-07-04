@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自動行程規劃｜逸程 EasyGo</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#16233d">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/icons/icon-192.png">
+</head>
+<body>
+<header class="site-header"><div id="site-nav"></div></header>
+
+<section style="padding-top:36px;">
+  <div class="container" style="max-width:820px;">
+    <h1 class="text-center" style="color:var(--primary-dark);" data-i18n="itinerary_title">自動行程規劃</h1>
+    <p class="text-center muted" data-i18n="itinerary_sub">選擇地區、天數與興趣，立即生成專屬包車行程</p>
+
+    <div class="card">
+      <label data-i18n="label_region">選擇地區</label>
+      <select id="regionSelect">
+        <option value="north" data-i18n="region_north">北部</option>
+        <option value="central" data-i18n="region_central">中部</option>
+        <option value="south" data-i18n="region_south">南部</option>
+        <option value="east" data-i18n="region_east">東部及離島</option>
+      </select>
+
+      <label data-i18n="label_days">行程天數</label>
+      <select id="daysSelect">
+        <option value="1" data-i18n="day1">1 日遊</option>
+        <option value="2" data-i18n="day2">2 日遊</option>
+      </select>
+
+      <label data-i18n="label_interest">興趣類型（可複選）</label>
+      <div class="tag-group" id="interestOptions">
+        <div class="tag-option active" data-tag="nature"><strong data-i18n="interest_nature">自然風景</strong></div>
+        <div class="tag-option active" data-tag="culture"><strong data-i18n="interest_culture">文化古蹟</strong></div>
+        <div class="tag-option active" data-tag="food"><strong data-i18n="interest_food">在地美食</strong></div>
+        <div class="tag-option active" data-tag="family"><strong data-i18n="interest_family">親子友善</strong></div>
+      </div>
+
+      <button class="btn full mt-20" id="generateBtn" data-i18n="btn_generate">產生行程</button>
+    </div>
+
+    <div id="itineraryResult" class="mt-20"></div>
+  </div>
+</section>
+
+<footer class="site-footer"><div id="site-footer"></div></footer>
+<script src="/js/i18n.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/content-data.js"></script>
+<script src="/js/itinerary.js"></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

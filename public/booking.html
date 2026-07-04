@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>確認預約｜逸程 EasyGo</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#16233d">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/icons/icon-192.png">
+</head>
+<body>
+<header class="site-header"><div id="site-nav"></div></header>
+
+<section style="padding-top:36px;">
+  <div class="container" style="max-width:720px;">
+    <h1 class="text-center" style="color:var(--primary-dark);" data-i18n="booking_title">確認預約資訊</h1>
+    <div id="alertBox"></div>
+
+    <div id="bookingForm" class="card" style="display:none;">
+      <div id="summaryBox" class="alert info"></div>
+
+      <label data-i18n="label_ridedate">乘車日期</label>
+      <input type="date" id="rideDate">
+      <label data-i18n="label_ridetime">乘車時間</label>
+      <input type="time" id="rideTime">
+      <label data-i18n="label_passengers">乘車人數</label>
+      <input type="number" id="passengers" min="1" value="1">
+
+      <label data-i18n="label_contactname">聯絡人姓名</label>
+      <input type="text" id="contactName">
+      <label data-i18n="label_contactphone">聯絡電話</label>
+      <input type="tel" id="contactPhone" placeholder="09xxxxxxxx">
+
+      <label data-i18n="label_payment">付款方式</label>
+      <select id="paymentMethod">
+        <option value="credit_card">Credit Card</option>
+        <option value="line_pay">LINE Pay</option>
+        <option value="atm">ATM Transfer</option>
+        <option value="cash">Cash on Arrival</option>
+      </select>
+
+      <label data-i18n="label_note">備註（選填）</label>
+      <textarea id="note" rows="2" data-i18n-placeholder="note_placeholder"></textarea>
+
+      <div class="price-box">
+        <div class="amount" id="finalPriceDisplay">$0</div>
+        <div class="note" data-i18n="price_note_default">送出後即完成預約，可於「我的訂單」查詢與取消</div>
+      </div>
+
+      <button class="btn full mt-20" id="submitBtn" data-i18n="submit_booking">確認送出預約</button>
+    </div>
+
+    <div id="successBox" class="card text-center" style="display:none;">
+      <div style="font-size:40px;">✅</div>
+      <h2 data-i18n="booking_success_title">預約成功！</h2>
+      <p><span data-i18n="order_no_label">訂單編號：</span><strong id="orderNoDisplay"></strong></p>
+      <p class="muted" data-i18n="booking_success_desc">我們已為您配對司機，可於「我的訂單」查看即時狀態。</p>
+      <a href="/member.html" class="btn mt-20" data-i18n="view_my_orders">查看我的訂單</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><div id="site-footer"></div></footer>
+<script src="/js/i18n.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/booking.js"></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

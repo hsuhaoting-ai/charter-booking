@@ -1,0 +1,14 @@
+{
+  "name": "逸程 EasyGo 包車旅步",
+  "short_name": "逸程 EasyGo",
+  "description": "計時包車、單程專車與機場接送，線上即時報價與預約。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#16233d",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

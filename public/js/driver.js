@@ -1,0 +1,119 @@
+function statusPill(status) {
+  return `<span class="status-pill status-${status}">${statusLabel(status)}</span>`;
+}
+
+async function checkDriverAuth() {
+  const user = getUser();
+  if (!user || user.role !== 'driver' || !getToken()) {
+    document.getElementById('driverLoginBox').style.display = 'block';
+    return false;
+  }
+  document.getElementById('driverDashboard').style.display = 'block';
+  return true;
+}
+
+async function loadProfile() {
+  const data = await api('/driver/me', { auth: true });
+  const d = data.driver;
+  document.getElementById('driverProfileBox').innerHTML = `
+    <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+      <div>
+        <strong style="font-size:18px;">${d.name}</strong>
+        <div class="muted">${carTypeLabel(d.carType)} ・ ${d.carModel || ''} ・ ${d.plateNumber || ''}</div>
+        <div class="muted">${t('label_city')}: ${d.serviceArea || '-'}</div>
+      </div>
+      <div class="text-center">
+        <div style="font-size:22px; font-weight:800; color:var(--primary-dark);">⭐ ${d.rating}</div>
+        <div class="muted" style="font-size:12px;">${d.status === 'active' ? 'Active' : 'Inactive'}</div>
+      </div>
+    </div>`;
+}
+
+async function loadOrders() {
+  const data = await api('/driver/orders', { auth: true });
+  const wrap = document.getElementById('ordersWrap');
+  const active = data.orders.filter(o => !['completed', 'cancelled'].includes(o.status));
+  const past = data.orders.filter(o => ['completed', 'cancelled'].includes(o.status));
+
+  function orderCard(o) {
+    const route = o.serviceType === 'hourly' ? `${o.pickup}（${o.hours}hr）` : `${o.pickup} → ${o.dropoff || ''}`;
+    let actions = '';
+    if (o.status === 'matched') {
+      actions = `<button class="btn" data-action="accept" data-id="${o.id}">${t('accept')}</button>
+                 <button class="btn outline" data-action="decline" data-id="${o.id}">${t('decline')}</button>`;
+    } else if (o.status === 'confirmed') {
+      actions = `<button class="btn secondary" data-action="start" data-id="${o.id}">${t('start_trip')}</button>`;
+    } else if (o.status === 'en_route') {
+      actions = `<button class="btn secondary" data-action="complete" data-id="${o.id}">${t('complete_trip')}</button>`;
+    }
+    return `<div class="card" style="margin-bottom:14px;">
+      <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+        <div>
+          <strong>${o.orderNo}</strong> ${statusPill(o.status)}<br>
+          <span class="muted">${serviceTypeLabel(o.serviceType)} ・ ${route}</span><br>
+          <span class="muted">${o.rideDate} ${o.rideTime} ・ ${o.contactName} ${o.contactPhone}</span>
+        </div>
+        <div>${formatPricePlain(o.finalPrice)}</div>
+      </div>
+      <div class="mt-20">${actions}</div>
+    </div>`;
+  }
+
+  wrap.innerHTML = `
+    <h3>${t('driver_portal_title')}</h3>
+    ${active.length ? active.map(orderCard).join('') : `<p class="muted">${t('no_orders')}</p>`}
+    ${past.length ? `<h3 class="mt-20">${t('status_completed')} / ${t('status_cancelled')}</h3>${past.map(orderCard).join('')}` : ''}
+  `;
+
+  wrap.querySelectorAll('button[data-action]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await api(`/driver/orders/${btn.dataset.id}/${btn.dataset.action}`, { method: 'POST', auth: true });
+        loadOrders();
+      } catch (e) {
+        alert(e.message);
+      }
+    });
+  });
+}
+
+async function loadReviews() {
+  const data = await api('/driver/reviews', { auth: true });
+  const wrap = document.getElementById('reviewsWrap');
+  if (!wrap) return;
+  if (data.reviews.length === 0) {
+    wrap.innerHTML = `<h3 class="mt-20">${t('my_reviews')}</h3><p class="muted">${t('no_reviews_yet')}</p>`;
+    return;
+  }
+  wrap.innerHTML = `<h3 class="mt-20">${t('my_reviews')} (⭐ ${data.averageRating})</h3>` + data.reviews.map((r) => `
+    <div class="card testimonial" style="margin-bottom:10px;">
+      <p>${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} ${r.comment ? '— ' + r.comment : ''}</p>
+      <div class="who">${new Date(r.createdAt).toLocaleDateString()}</div>
+    </div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const ok = await checkDriverAuth();
+  document.getElementById('driverLoginBtn').addEventListener('click', async () => {
+    const box = document.getElementById('loginAlert');
+    box.innerHTML = '';
+    try {
+      const data = await api('/auth/login', { method: 'POST', body: {
+        email: document.getElementById('driverEmail').value.trim(),
+        password: document.getElementById('driverPassword').value,
+      }});
+      if (data.user.role !== 'driver') { box.innerHTML = '<div class="alert error">此帳號非司機帳號</div>'; return; }
+      setToken(data.token);
+      setUser(data.user);
+      window.location.reload();
+    } catch (e) {
+      box.innerHTML = `<div class="alert error">${e.message}</div>`;
+    }
+  });
+
+  if (!ok) return;
+  await loadProfile();
+  await loadOrders();
+  await loadReviews();
+  setInterval(loadOrders, 15000);
+});

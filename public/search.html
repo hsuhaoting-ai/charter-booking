@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>線上報價｜逸程 EasyGo</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#16233d">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/icons/icon-192.png">
+</head>
+<body>
+<header class="site-header"><div id="site-nav"></div></header>
+
+<section style="padding-top:36px;">
+  <div class="container" style="max-width:720px;">
+    <h1 class="text-center" style="color:var(--primary-dark);" data-i18n="quote_title">線上即時報價</h1>
+    <p class="text-center muted" data-i18n="quote_sub">選擇服務類型並填寫行程資訊，立即取得報價</p>
+
+    <div class="card">
+      <div class="tabs" id="serviceTabs">
+        <button class="tab-btn" data-value="hourly" data-i18n="tab_hourly">計時包車</button>
+        <button class="tab-btn" data-value="point_to_point" data-i18n="tab_ptp">單程專車接送</button>
+        <button class="tab-btn" data-value="airport" data-i18n="tab_airport">機場接送</button>
+      </div>
+
+      <div id="alertBox"></div>
+
+      <label data-i18n="label_cartype">選擇車型</label>
+      <div class="tag-group" id="carTypeOptions"></div>
+
+      <div id="hourlyFields">
+        <label data-i18n="label_hours">包車時數</label>
+        <select id="hoursSelect">
+          <option value="2">2 hr</option>
+          <option value="4" selected>4 hr</option>
+          <option value="6">6 hr</option>
+          <option value="8">8 hr</option>
+          <option value="10">10 hr</option>
+          <option value="12">12 hr</option>
+        </select>
+        <label data-i18n="label_pickup">上車地點</label>
+        <input type="text" id="pickupHourly" data-i18n-placeholder="placeholder_pickup">
+      </div>
+
+      <div id="ptpFields" style="display:none;">
+        <div class="form-row">
+          <div>
+            <label data-i18n="label_pickup">上車地點</label>
+            <input type="text" id="pickup" data-i18n-placeholder="placeholder_pickup">
+          </div>
+          <div>
+            <label data-i18n="label_dropoff">目的地</label>
+            <input type="text" id="dropoff" data-i18n-placeholder="placeholder_dropoff">
+          </div>
+        </div>
+        <div id="distanceHint" style="display:none;">
+          <label data-i18n="label_distance_hint">找不到預設路線，請輸入預估距離（公里）</label>
+          <input type="number" id="manualDistance" min="1" placeholder="km">
+        </div>
+      </div>
+
+      <label data-i18n="label_promo">優惠代碼（選填）</label>
+      <input type="text" id="promoCode" placeholder="SAVE10">
+
+      <button class="btn full mt-20" id="quoteBtn" data-i18n="btn_calc">計算報價</button>
+
+      <div class="price-box" id="priceBox" style="display:none;">
+        <div class="amount" id="priceAmount">$0</div>
+        <div class="note" id="priceNote"></div>
+        <button class="btn secondary full mt-20" id="bookBtn" data-i18n="btn_book">前往預約 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><div id="site-footer"></div></footer>
+<script src="/js/i18n.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>
